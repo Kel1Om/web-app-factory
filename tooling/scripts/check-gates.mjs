@@ -21,7 +21,8 @@ const isSecretFile = (path) => {
 };
 
 export function checkGates({ cwd = process.cwd(), base = 'origin/main', isPr = false, prBody = '' } = {}) {
-  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  const git = (...args) =>
+    execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   const lines = (text) => (text ? text.split('\n') : []);
   const read = (path) => (existsSync(join(cwd, path)) ? readFileSync(join(cwd, path), 'utf8') : '');
   const status = (text) => /^Statut:\s*(.+)$/m.exec(text)?.[1].trim();

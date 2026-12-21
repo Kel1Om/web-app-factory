@@ -1,7 +1,7 @@
 // SessionStart : injecte une ligne de contexte (branche, fichiers modifiés, WIP) et alerte si WIP > 2.
-const fs = require('fs');
-const path = require('path');
-const { spawnSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const git = (args) => {
@@ -24,5 +24,7 @@ if (fs.existsSync(apps)) {
   }
 }
 
-console.log(`Contexte : branche ${branch} · ${dirty} fichier(s) modifié(s) · WIP ${wip.length}/2${wip.length ? ` : ${wip.join(', ')}` : ''}`);
+console.log(
+  `Contexte : branche ${branch} · ${dirty} fichier(s) modifié(s) · WIP ${wip.length}/2${wip.length ? ` : ${wip.join(', ')}` : ''}`,
+);
 if (wip.length > 2) console.log('WIP > 2 : terminer une story avant d’en tirer une nouvelle.');

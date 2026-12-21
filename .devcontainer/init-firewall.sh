@@ -35,7 +35,8 @@ while IFS= read -r line; do
   domain=$(echo "${line%%#*}" | tr -d '[:space:]')
   [ -z "$domain" ] && continue
   ips=$(dig +short A "$domain" | grep -E "$IP_RE" || true)
-  [ -n "$ips" ] || { echo "Résolution impossible : $domain" >&2; exit 1; }
+  # Domaine introuvable : signalé et laissé bloqué, sans empêcher le démarrage.
+  [ -n "$ips" ] || { echo "Avertissement : $domain ne se résout pas, ignoré." >&2; continue; }
   while read -r ip; do add_ip "$ip"; done <<< "$ips"
 done < "$ALLOW"
 

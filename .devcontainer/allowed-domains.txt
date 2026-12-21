@@ -5,7 +5,6 @@
 # Paquets et agent
 registry.npmjs.org
 api.anthropic.com
-statsig.anthropic.com
 statsig.com
 sentry.io
 

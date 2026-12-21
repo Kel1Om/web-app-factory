@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Chaîne d'approvisionnement : ignorer les versions publiées depuis moins de 24 h (paquets piégés vite retirés).
+minimumReleaseAge: 1440

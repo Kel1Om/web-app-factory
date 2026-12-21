@@ -4,6 +4,7 @@ import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { auditLogRepo, subscriptionsRepo } from './index';
 
 const url = process.env.DATABASE_URL ?? 'postgres://postgres@127.0.0.1:5432/app_test';
 const sql = postgres(url, { max: 1, onnotice: () => {} });
@@ -22,5 +23,30 @@ describe('migrations', () => {
     for (const table of ['subscriptions', 'audit_log']) {
       expect(indexes.some((i) => i.tablename === table && /\(org_id/.test(i.indexdef))).toBe(true);
     }
+  });
+});
+
+describe('org isolation', () => {
+  it('AC2: a subscription is invisible to another organization', async () => {
+    const repo = subscriptionsRepo(db);
+    const created = await repo.create('org-a', {
+      provider: 'polar',
+      providerSubscriptionId: `sub_${crypto.randomUUID()}`,
+      plan: 'pro',
+      status: 'active',
+    });
+    expect(await repo.findById('org-a', created.id)).toMatchObject({ id: created.id, orgId: 'org-a' });
+    expect(await repo.findById('org-b', created.id)).toBeUndefined();
+    expect((await repo.listByOrg('org-b')).some((s) => s.id === created.id)).toBe(false);
+  });
+});
+
+describe('audit log', () => {
+  it('AC3: append-only, read filtered by organization', async () => {
+    const log = auditLogRepo(db);
+    expect(Object.keys(log).sort()).toEqual(['append', 'list']);
+    await log.append('org-c', { action: 'subscription.created', actorUserId: 'u1' });
+    expect((await log.list('org-c')).map((e) => e.action)).toContain('subscription.created');
+    expect(await log.list('org-d')).toEqual([]);
   });
 });

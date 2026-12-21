@@ -1,6 +1,6 @@
 # US-003 — packages/db : migrations, isolation par organisation, journal d'audit
 
-Statut: EN COURS
+Statut: TERMINÉE
 Source : feuille de route J4. Les tables user, organization et member seront générées au J5 par Better Auth (décision du 2026-12-21).
 
 En tant que mainteneur, je veux un socle Drizzle dont chaque requête est filtrée par organisation, afin qu'aucun client ne voie les données d'un autre.

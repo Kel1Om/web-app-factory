@@ -27,7 +27,7 @@ Légende des contrôles : **H** = hook Claude Code (local), **CI** = GitHub Acti
 | Stories bloquées > 2 j | journal des stories | 0 | ≥ 1 |
 
 ## Protection de branche `main` (à configurer après connexion GitHub, Phase 4)
-- Checks requis : `lint`, `typecheck`, `test`, `e2e`, `build`, `gitleaks`, `semgrep`, `trivy`, `osv-scanner`.
+- Checks requis (noms des jobs) : `verify` (lint, typecheck, test, build, check-gates — e2e ajouté avec Playwright), `gitleaks`, `semgrep`, `trivy`, `osv-scanner`. Aucun `paths-ignore` sur ces workflows (sinon une PR docs seule resterait en attente).
 - PR obligatoire, historique linéaire (squash), push forcé et suppression interdits.
 - Production : dépôt public → environnement GitHub `production` avec approbation requise ; dépôt privé (offre gratuite, sans environnements protégés) → workflow manuel déclenché par le seul propriétaire.
-- `check-gates` = script `tooling/scripts/check-gates.mjs`, écrit en Phase 4.
+- `check-gates` = `node tooling/scripts/check-gates.mjs [--base origin/main]`, même commande en local et en CI : G1 story avant code, G2 WIP ≤ 2, G3 migrations immuables, G4 aucun fichier de secrets suivi, G5 dépendances justifiées dans la PR (bloquant en PR), G6 taille de PR (avertissement). La règle « issue incident fermée seulement avec un test » reste un contrôle manuel du Poste 7.

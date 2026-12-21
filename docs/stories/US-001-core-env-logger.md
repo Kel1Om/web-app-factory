@@ -1,6 +1,6 @@
 # US-001 — packages/core : environnement validé, logger sans secrets, Result
 
-Statut: PRÊTE
+Statut: TERMINÉE
 Source : feuille de route J2 (socle de l'usine, pas d'app pilote)
 
 En tant que mainteneur, je veux qu'une app refuse de démarrer avec une configuration incomplète et que ses logs ne contiennent jamais de secret, afin d'éviter les pannes silencieuses et les fuites.

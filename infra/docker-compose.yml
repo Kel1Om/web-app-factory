@@ -1,0 +1,17 @@
+# Postgres jetable pour les tests d'intégration. Données en mémoire, accessible uniquement depuis la machine.
+services:
+  postgres:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: app_test
+      # Aucun mot de passe versionné : connexion locale de confiance, port lié à 127.0.0.1 seulement.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "app_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

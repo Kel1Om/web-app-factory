@@ -10,7 +10,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test && node --test .claude/hooks/hooks.test.cjs",
+    "test": "turbo run test && node --test .claude/hooks/hooks.test.cjs tooling/scripts/check-gates.test.mjs",
     "build": "turbo run build"
   },
   "devDependencies": {

@@ -1,0 +1,29 @@
+# Liste blanche des sorties réseau du Dev Container (pare-feu) ET de curl/wget (hook guard-bash).
+# Un domaine par ligne. Les plages IP de GitHub sont ajoutées automatiquement.
+# Toute modification exige votre validation (hook protect-config) puis une reconstruction du conteneur.
+
+# Paquets et agent
+registry.npmjs.org
+api.anthropic.com
+statsig.anthropic.com
+statsig.com
+sentry.io
+
+# VS Code (serveur distant et extensions)
+marketplace.visualstudio.com
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+
+# MCP Sentry (Poste 7)
+mcp.sentry.dev
+
+# OAuth en développement local (J5)
+oauth2.googleapis.com
+openidconnect.googleapis.com
+www.googleapis.com
+
+# Paiements en bac à sable (J7)
+sandbox-api.polar.sh
+
+# À décommenter quand la branche Neon de dev existe (J9), avec l'hôte exact de votre endpoint :
+# ep-xxxx.eu-central-1.aws.neon.tech

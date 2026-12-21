@@ -1,6 +1,6 @@
 # US-002 — packages/security : en-têtes, CORS strict, limite de débit
 
-Statut: EN COURS
+Statut: TERMINÉE
 Source : feuille de route J4 (règle 12 : toute réponse HTTP passe par ce middleware)
 
 En tant que mainteneur, je veux un middleware Hono unique qui sécurise chaque réponse, afin qu'aucune app ne soit exposée par oubli.

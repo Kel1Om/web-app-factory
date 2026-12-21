@@ -46,3 +46,25 @@ describe('CORS', () => {
 it("AC2: refuses '*' in the allowlist", () => {
   expect(() => security({ origins: ['*'], limiter: memoryLimiter(1, 1) })).toThrow(/\*/);
 });
+
+describe('rate limit', () => {
+  it('AC3: the 101st request per minute from one IP gets 429 with Retry-After', async () => {
+    const a = app(100);
+    const hit = (ip: string) => a.request('/', { headers: { 'cf-connecting-ip': ip } });
+    for (let i = 0; i < 100; i++) expect((await hit('2.2.2.2')).status).toBe(200);
+    const blocked = await hit('2.2.2.2');
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get('retry-after')).toBe('60');
+    expect(blocked.headers.get('x-content-type-options')).toBe('nosniff');
+    expect((await hit('3.3.3.3')).status).toBe(200);
+  });
+
+  it('AC3: the memory limiter resets after the window', async () => {
+    let now = 0;
+    const limiter = memoryLimiter(1, 1000, () => now);
+    expect((await limiter.limit('k')).success).toBe(true);
+    expect((await limiter.limit('k')).success).toBe(false);
+    now = 1000;
+    expect((await limiter.limit('k')).success).toBe(true);
+  });
+});

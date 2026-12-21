@@ -20,3 +20,29 @@ describe('security()', () => {
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
   });
 });
+
+describe('CORS', () => {
+  const preflight = (origin: string) =>
+    app().request('/', {
+      method: 'OPTIONS',
+      headers: { origin, 'access-control-request-method': 'POST', 'cf-connecting-ip': '1.1.1.1' },
+    });
+
+  it('AC2: echoes an allowed origin, never *', async () => {
+    const res = await preflight('https://app.example.com');
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://app.example.com');
+  });
+
+  it('AC2: omits the header for any other origin', async () => {
+    const res = await preflight('https://evil.example');
+    expect(res.headers.get('access-control-allow-origin')).toBeNull();
+    const simple = await app().request('/', {
+      headers: { origin: 'https://evil.example', 'cf-connecting-ip': '1.1.1.1' },
+    });
+    expect(simple.headers.get('access-control-allow-origin')).toBeNull();
+  });
+});
+
+it("AC2: refuses '*' in the allowlist", () => {
+  expect(() => security({ origins: ['*'], limiter: memoryLimiter(1, 1) })).toThrow(/\*/);
+});

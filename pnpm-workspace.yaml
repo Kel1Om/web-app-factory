@@ -9,3 +9,7 @@ minimumReleaseAge: 1440
 # son binaire vient d'un paquet optionnel propre à la plateforme.
 allowBuilds:
   esbuild: false
+
+overrides:
+  # GHSA-67mh-4wv8-2f99 (esbuild < 0.25) via drizzle-kit → @esbuild-kit : seule l'API de transformation est utilisée.
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0

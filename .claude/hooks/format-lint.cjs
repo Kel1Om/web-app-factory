@@ -1,8 +1,8 @@
 // PostToolUse (Edit|Write|MultiEdit) : formate et lint le fichier modifié avec Biome.
 // Exit 2 = erreurs de lint renvoyées à Claude pour correction immédiate.
-const fs = require('fs');
-const path = require('path');
-const { spawnSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 const input = JSON.parse(fs.readFileSync(0, 'utf8') || '{}');
 const file = input.tool_input && input.tool_input.file_path;

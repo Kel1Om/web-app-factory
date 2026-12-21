@@ -1,8 +1,8 @@
 // Stop : avant de rendre la main, vérifie le typage si des fichiers TypeScript ont changé.
 // Exit 2 = Claude doit corriger avant de s'arrêter. stop_hook_active évite une boucle infinie.
-const fs = require('fs');
-const path = require('path');
-const { spawnSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 const input = JSON.parse(fs.readFileSync(0, 'utf8') || '{}');
 if (input.stop_hook_active) process.exit(0);

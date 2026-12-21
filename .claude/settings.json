@@ -146,8 +146,5 @@
     ]
   },
   "enableAllProjectMcpServers": false,
-  "enabledMcpjsonServers": [
-    "postgres-dev",
-    "sentry"
-  ]
+  "enabledMcpjsonServers": ["postgres-dev", "sentry"]
 }

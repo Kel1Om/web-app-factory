@@ -1,5 +1,5 @@
 # Dev Container de l'agent : utilisateur non-root, aucun identifiant de l'hôte monté, sorties réseau filtrées.
-FROM node:24-bookworm-slim
+FROM node:25-bookworm-slim
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates curl ripgrep jq \

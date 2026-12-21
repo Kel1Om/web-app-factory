@@ -4,3 +4,8 @@ packages:
 
 # Chaîne d'approvisionnement : ignorer les versions publiées depuis moins de 24 h (paquets piégés vite retirés).
 minimumReleaseAge: 1440
+
+# Scripts d'installation refusés par défaut. esbuild (outil de drizzle-kit) fonctionne sans son postinstall :
+# son binaire vient d'un paquet optionnel propre à la plateforme.
+allowBuilds:
+  esbuild: false

@@ -67,5 +67,5 @@ Infrastructure à 0 €/mois (ADR-0001). Répondre en français ; code, fichiers
 
 ## État courant (dynamique — mis à jour par /checkpoint)
 - App pilote : à définir (Phase 4, J15)
-- Story active : aucune
+- Story active : aucune · Dernière terminée : US-001 packages/core (0bb74db) · Feuille de route : J3 (CI)
 - Dernière décision : ADR-0001 stack à 0 €/mois sur Cloudflare Workers + Neon

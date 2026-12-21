@@ -9,6 +9,10 @@ updates:
     groups:
       correctifs-et-mineures:
         update-types: ["patch", "minor"]
+    ignore:
+      # Les types Node suivent le runtime (Node 24 LTS), pas la dernière version.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     labels: ["dependencies"]
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -22,3 +26,7 @@ updates:
     directory: "/.devcontainer"
     schedule:
       interval: "monthly"
+    ignore:
+      # Versions impaires de Node : pas de LTS (et plus de corepack depuis Node 25).
+      - dependency-name: "node"
+        versions: [">=25.0.0 <26.0.0", ">=27.0.0 <28.0.0", ">=29.0.0 <30.0.0"]

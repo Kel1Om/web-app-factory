@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 6 * * 1' # lundi : nouvelles CVE sur du code inchangé
+    - cron: "0 6 * * 1" # lundi : nouvelles CVE sur du code inchangé
 
 permissions:
   contents: read

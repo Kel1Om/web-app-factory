@@ -13,7 +13,11 @@ const MAX_LINES = 600;
 
 const isSecretFile = (path) => {
   const name = path.split('/').pop();
-  return (/^\.env(\..+)?$/.test(name) && name !== '.env.example') || name.startsWith('.dev.vars') || /\.(pem|key)$/.test(name);
+  return (
+    (/^\.env(\..+)?$/.test(name) && name !== '.env.example') ||
+    name.startsWith('.dev.vars') ||
+    /\.(pem|key)$/.test(name)
+  );
 };
 
 export function checkGates({ cwd = process.cwd(), base = 'origin/main', isPr = false, prBody = '' } = {}) {
@@ -40,7 +44,12 @@ export function checkGates({ cwd = process.cwd(), base = 'origin/main', isPr = f
           p.startsWith(`apps/${app}/product/stories/`) && /^(PRÊTE|EN COURS|TERMINÉE)$/.test(status(read(p)) ?? ''),
       ),
   );
-  add('G1', 'Story avant code', blockedApps.length > 0, `PRD VALIDÉ ou story prête manquant : ${blockedApps.join(', ')}`);
+  add(
+    'G1',
+    'Story avant code',
+    blockedApps.length > 0,
+    `PRD VALIDÉ ou story prête manquant : ${blockedApps.join(', ')}`,
+  );
 
   // G2 — WIP ≤ 2 stories EN COURS
   const wip = tracked.filter((p) => STORIES.test(p) && status(read(p)) === 'EN COURS');
@@ -78,7 +87,8 @@ export function checkGates({ cwd = process.cwd(), base = 'origin/main', isPr = f
   ];
   const section = /^## Dependencies\s*$([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(prBody)?.[1] ?? '';
   const missing = added.filter((d) => !section.includes(d));
-  if (isPr) add('G5', 'Dépendances justifiées', missing.length > 0, `absentes de « ## Dependencies » : ${missing.join(', ')}`);
+  if (isPr)
+    add('G5', 'Dépendances justifiées', missing.length > 0, `absentes de « ## Dependencies » : ${missing.join(', ')}`);
   else add('G5', 'Dépendances justifiées', added.length > 0, `à justifier dans la PR : ${added.join(', ')}`, 'warn');
 
   // G6 — taille de PR (avertissement)

@@ -52,7 +52,10 @@ test('G1: code in apps/<app>/src needs a VALIDÉ PRD and a ready story', () => {
   const noPrd = run(repo({}, { 'apps/pilot/src/a.ts': 'x' }));
   assert.strictEqual(gate(noPrd, 'G1').status, 'fail');
   const draftStory = run(
-    repo({ ...validApp, 'apps/pilot/product/stories/US-001.md': 'Statut: BROUILLON\n' }, { 'apps/pilot/src/a.ts': 'x' }),
+    repo(
+      { ...validApp, 'apps/pilot/product/stories/US-001.md': 'Statut: BROUILLON\n' },
+      { 'apps/pilot/src/a.ts': 'x' },
+    ),
   );
   assert.strictEqual(gate(draftStory, 'G1').status, 'fail');
 });

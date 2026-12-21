@@ -17,7 +17,7 @@
   },
   "overrides": [
     {
-      "includes": [".claude/hooks/**"],
+      "includes": [".claude/hooks/**", "tooling/scripts/**"],
       "linter": {
         "rules": {
           "suspicious": {

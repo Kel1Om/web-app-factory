@@ -49,4 +49,11 @@ describe('audit log', () => {
     expect((await log.list('org-c')).map((e) => e.action)).toContain('subscription.created');
     expect(await log.list('org-d')).toEqual([]);
   });
+
+  it('AC3: the database itself refuses UPDATE, DELETE and TRUNCATE on audit_log', async () => {
+    await auditLogRepo(db).append('org-e', { action: 'x' });
+    await expect(sql`update audit_log set action = 'tampered' where org_id = 'org-e'`).rejects.toThrow(/append-only/);
+    await expect(sql`delete from audit_log where org_id = 'org-e'`).rejects.toThrow(/append-only/);
+    await expect(sql`truncate audit_log`).rejects.toThrow(/append-only/);
+  });
 });

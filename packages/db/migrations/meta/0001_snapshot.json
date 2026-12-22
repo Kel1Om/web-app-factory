@@ -167,9 +167,7 @@
       "uniqueConstraints": {
         "subscriptions_provider_subscription_id_unique": {
           "name": "subscriptions_provider_subscription_id_unique",
-          "columns": [
-            "provider_subscription_id"
-          ],
+          "columns": ["provider_subscription_id"],
           "nullsNotDistinct": false
         }
       },

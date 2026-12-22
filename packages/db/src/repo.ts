@@ -32,6 +32,12 @@ export const auditLogRepo = (db: Db) => ({
   async append(orgId: string, entry: NewAuditEntry) {
     await db.insert(auditLog).values({ ...entry, orgId });
   },
+  // Capped: a route must never let a client request an unbounded page.
   list: (orgId: string, limit = 100) =>
-    db.select().from(auditLog).where(eq(auditLog.orgId, orgId)).orderBy(desc(auditLog.createdAt)).limit(limit),
+    db
+      .select()
+      .from(auditLog)
+      .where(eq(auditLog.orgId, orgId))
+      .orderBy(desc(auditLog.createdAt))
+      .limit(Math.min(limit, 100)),
 });

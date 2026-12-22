@@ -18,6 +18,9 @@ describe('security()', () => {
     expect(res.headers.get('strict-transport-security')).toBe('max-age=63072000; includeSubDomains');
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+    expect(csp).toContain("base-uri 'none'");
+    expect(csp).toContain("form-action 'self'");
+    expect(res.headers.get('permissions-policy')).toMatch(/camera=\(\).*microphone=\(\).*geolocation=\(\)/);
   });
 });
 

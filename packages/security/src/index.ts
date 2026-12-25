@@ -20,7 +20,14 @@ export function security({ origins, limiter, retryAfterSeconds = 60 }: SecurityO
   if (origins.includes('*')) throw new Error("security(): origin '*' is not allowed, list exact origins");
   return every(
     secureHeaders({
-      contentSecurityPolicy: { defaultSrc: ["'self'"], frameAncestors: ["'none'"], objectSrc: ["'none'"] },
+      contentSecurityPolicy: {
+        defaultSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'none'"],
+        formAction: ["'self'"],
+      },
+      permissionsPolicy: { camera: [], microphone: [], geolocation: [] },
       strictTransportSecurity: 'max-age=63072000; includeSubDomains',
       referrerPolicy: 'strict-origin-when-cross-origin',
     }),
@@ -38,9 +45,15 @@ export function security({ origins, limiter, retryAfterSeconds = 60 }: SecurityO
 // shortcut: counts per isolate (fixed window); switch to the Cloudflare rate-limit binding in production (J9).
 export function memoryLimiter(limit: number, windowMs: number, now: () => number = Date.now): RateLimiter {
   const windows = new Map<string, { start: number; count: number }>();
+  let lastSweep = now();
   return {
     async limit(key) {
       const t = now();
+      // Drop expired windows once per window so memory stays bounded by recent clients (security review).
+      if (t - lastSweep >= windowMs) {
+        for (const [k, w] of windows) if (t - w.start >= windowMs) windows.delete(k);
+        lastSweep = t;
+      }
       const w = windows.get(key);
       if (!w || t - w.start >= windowMs) {
         windows.set(key, { start: t, count: 1 });
